@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Golden Elegance Necklace - Golden Hues</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'serif': ['Playfair Display', 'serif'],
+              'sans': ['Lato', 'sans-serif'],
+            },
+            colors: {
+              'golden': {
+                50: '#fefdf8',
+                100: '#fef7e7',
+                200: '#fdecc4',
+                300: '#fbdc96',
+                400: '#f7c566',
+                500: '#f3b041',
+                600: '#e49d2a',
+                700: '#be7c20',
+                800: '#986220',
+                900: '#7c511e',
+              },
+              'cream': {
+                50: '#fefefe',
+                100: '#fefcf8',
+                200: '#fdf8f0',
+                300: '#fbf2e7',
+                400: '#f8ebdd',
+                500: '#f5e4d3',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .gallery-thumbnail {
+        transition: all 0.3s ease;
+      }
+      .gallery-thumbnail.active {
+        border-color: #f3b041;
+        transform: scale(1.05);
+      }
+      .gallery-thumbnail:hover {
+        border-color: #e49d2a;
+        transform: scale(1.02);
+      }
+      .main-image {
+        transition: opacity 0.3s ease;
+      }
+      .floating-whatsapp {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .video-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        overflow: hidden;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      }
+      .video-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .breadcrumb {
+        color: #9ca3af;
+        transition: color 0.3s ease;
+      }
+      .breadcrumb:hover {
+        color: #f3b041;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-gray-800 bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-cream-200 sticky top-0 z-40 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="font-serif text-2xl font-semibold text-golden-700">
+            <a href="index.html">Golden Hues</a>
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="text-gray-700 hover:text-golden-600 transition-colors font-medium">Home</a>
+            <a href="products.html" class="text-gray-700 hover:text-golden-600 transition-colors font-medium">Collection</a>
+            <a href="#about" class="text-gray-700 hover:text-golden-600 transition-colors font-medium">About</a>
+            <a href="#contact" class="text-gray-700 hover:text-golden-600 transition-colors font-medium">Contact</a>
+          </div>
+          <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-cream-200">
+        <div class="px-4 py-2 space-y-2">
+          <a href="index.html" class="block py-2 text-gray-700 hover:text-golden-600 transition-colors">Home</a>
+          <a href="products.html" class="block py-2 text-gray-700 hover:text-golden-600 transition-colors">Collection</a>
+          <a href="#about" class="block py-2 text-gray-700 hover:text-golden-600 transition-colors">About</a>
+          <a href="#contact" class="block py-2 text-gray-700 hover:text-golden-600 transition-colors">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <nav class="flex text-sm">
+        <a href="index.html" class="breadcrumb">Home</a>
+        <span class="mx-2 text-gray-400">/</span>
+        <a href="products.html" class="breadcrumb">Collection</a>
+        <span class="mx-2 text-gray-400">/</span>
+        <a href="products.html?filter=jewelry" class="breadcrumb">Jewelry</a>
+        <span class="mx-2 text-gray-400">/</span>
+        <span class="text-golden-600 font-medium">Golden Elegance Necklace</span>
+      </nav>
+    </div>
+
+    <!-- Product Hero Section -->
+    <section class="py-8 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <!-- Product Gallery -->
+          <div class="space-y-4">
+            <!-- Main Image -->
+            <div class="aspect-square rounded-2xl overflow-hidden shadow-2xl bg-cream-50">
+              <img 
+                id="main-image" 
+                src="https://images.pexels.com/photos/1927259/pexels-photo-1927259.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop" 
+                alt="Golden Elegance Necklace - Main View" 
+                class="w-full h-full object-cover main-image"
+              >
+            </div>
+            
+            <!-- Thumbnail Gallery -->
+            <div class="grid grid-cols-4 gap-3">
+              <button 
+                class="gallery-thumbnail active aspect-square rounded-lg overflow-hidden border-2 border-golden-400 shadow-md"
+                onclick="changeMainImage('https://images.pexels.com/photos/1927259/pexels-photo-1927259.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop', this)"
+              >
+                <img src="https://images.pexels.com/photos/1927259/pexels-photo-1927259.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Main view" class="w-full h-full object-cover">
+              </button>
+              <button 
+                class="gallery-thumbnail aspect-square rounded-lg overflow-hidden border-2 border-gray-200 shadow-md"
+                onclick="changeMainImage('https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop', this)"
+              >
+                <img src="https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Detail view" class="w-full h-full object-cover">
+              </button>
+              <button 
+                class="gallery-thumbnail aspect-square rounded-lg overflow-hidden border-2 border-gray-200 shadow-md"
+                onclick="changeMainImage('https://images.pexels.com/photos/1413420/pexels-photo-1413420.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop', this)"
+              >
+                <img src="https://images.pexels.com/photos/1413420/pexels-photo-1413420.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Close-up view" class="w-full h-full object-cover">
+              </button>
+              <button 
+                class="gallery-thumbnail aspect-square rounded-lg overflow-hidden border-2 border-gray-200 shadow-md"
+                onclick="changeMainImage('https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop', this)"
+              >
+                <img src="https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Lifestyle view" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Information -->
+          <div class="space-y-8">
+            <div>
+              <div class="flex items-center space-x-3 mb-4">
+                <span class="text-sm font-medium text-golden-600 bg-golden-50 px-3 py-1 rounded-full">Jewelry</span>
+                <span class="text-sm text-gray-500">Product ID: GH-NEK-001</span>
+              </div>
+              <h1 class="font-serif text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
+                Golden Elegance Necklace
+              </h1>
+              <p class="text-2xl font-semibold text-golden-600 mb-6">₹12,500</p>
+            </div>
+
+            <!-- Product Description -->
+            <div class="prose prose-lg max-w-none">
+              <p class="text-gray-600 leading-relaxed mb-6">
+                A timeless piece crafted with 18k gold, the Golden Elegance Necklace embodies sophistication and grace. Perfect for both casual and formal occasions, this exquisite necklace features intricate detailing that catches the light beautifully.
+              </p>
+              
+              <div class="space-y-4">
+                <h3 class="font-serif text-xl font-semibold text-gray-800">Product Details</h3>
+                <ul class="space-y-2 text-gray-600">
+                  <li class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 text-golden-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>18k Gold Plated</span>
+                  </li>
+                  <li class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 text-golden-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Chain Length: 18 inches</span>
+                  </li>
+                  <li class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 text-golden-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Hypoallergenic & Nickel-free</span>
+                  </li>
+                  <li class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 text-golden-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Comes with elegant gift box</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-8">
+                <h3 class="font-serif text-xl font-semibold text-gray-800 mb-4">Styling Tips</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Layer this elegant necklace with shorter chains for a trendy look, or wear it alone as a statement piece. Perfect for office wear, dinner dates, or special celebrations. The warm gold tone complements both neutral and bold colors beautifully.
+                </p>
+              </div>
+            </div>
+
+            <!-- WhatsApp Enquiry Button -->
+            <div class="pt-6">
+              <button 
+                onclick="sendWhatsAppEnquiry()" 
+                class="w-full bg-green-500 hover:bg-green-600 text-white py-4 px-8 rounded-2xl text-lg font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 flex items-center justify-center space-x-3"
+              >
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.700"/>
+                </svg>
+                <span>Send Enquiry on WhatsApp</span>
+              </button>
+              <p class="text-sm text-gray-500 text-center mt-3">
+                Get instant assistance and personalized recommendations
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Video Section -->
+    <section class="py-16 bg-cream-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="font-serif text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
+            See It in Action
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Watch how the Golden Elegance Necklace catches the light and complements different styles.
+          </p>
+        </div>
+        
+        <div class="video-container">
+          <video 
+            controls 
+            poster="https://images.pexels.com/photos/1927259/pexels-photo-1927259.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop"
+            class="w-full h-full"
+          >
+            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        
+        <div class="text-center mt-8">
+          <p class="text-gray-600 italic">
+            "The craftsmanship and attention to detail in every Golden Hues piece is truly exceptional."
+          </p>
+          <p class="text-sm text-gray-500 mt-2">- Sarah M., Verified Customer</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products Section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="font-serif text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
+            You May Also Like
+          </h2>
+          <p class="text-lg text-gray-600">
+            Discover more pieces from our curated collection
+          </p>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Related Product 1 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Pearl Essence Earrings" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-medium text-golden-600 bg-golden-50 px-3 py-1 rounded-full">Jewelry</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-gray-800 mb-2">Pearl Essence Earrings</h3>
+              <p class="text-gray-600 mb-4">Delicate pearl earrings that add grace to any ensemble.</p>
+              <a href="product-pearl-earrings.html" class="w-full bg-golden-500 hover:bg-golden-600 text-white py-3 rounded-lg font-semibold transition-colors text-center block">
+                View Details
+              </a>
+            </div>
+          </div>
+
+          <!-- Related Product 2 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Diamond Radiance Ring" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-medium text-golden-600 bg-golden-50 px-3 py-1 rounded-full">Jewelry</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-gray-800 mb-2">Diamond Radiance Ring</h3>
+              <p class="text-gray-600 mb-4">Exquisite diamond ring symbolizing eternal elegance.</p>
+              <a href="product-diamond-ring.html" class="w-full bg-golden-500 hover:bg-golden-600 text-white py-3 rounded-lg font-semibold transition-colors text-center block">
+                View Details
+              </a>
+            </div>
+          </div>
+
+          <!-- Related Product 3 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Silk Harmony Dress" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-medium text-cream-600 bg-cream-100 px-3 py-1 rounded-full">Clothing</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-gray-800 mb-2">Silk Harmony Dress</h3>
+              <p class="text-gray-600 mb-4">Luxurious silk dress with flowing silhouette.</p>
+              <a href="product-silk-dress.html" class="w-full bg-golden-500 hover:bg-golden-600 text-white py-3 rounded-lg font-semibold transition-colors text-center block">
+                View Details
+              </a>
+            </div>
+          </div>
+
+          <!-- Related Product 4 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://images.pexels.com/photos/1445527/pexels-photo-1445527.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Vintage Gold Bracelet" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-medium text-golden-600 bg-golden-50 px-3 py-1 rounded-full">Jewelry</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-gray-800 mb-2">Vintage Gold Bracelet</h3>
+              <p class="text-gray-600 mb-4">Classic vintage-inspired bracelet with intricate detailing.</p>
+              <a href="product-vintage-bracelet.html" class="w-full bg-golden-500 hover:bg-golden-600 text-white py-3 rounded-lg font-semibold transition-colors text-center block">
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp">
+      <button onclick="sendWhatsAppEnquiry()" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 group">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.700"/>
+        </svg>
+        <div class="absolute -top-12 right-0 bg-gray-800 text-white px-3 py-1 rounded-lg text-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+          Need help? Chat with us!
+        </div>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div class="md:col-span-2">
+            <h3 class="font-serif text-2xl font-bold text-golden-300 mb-4">Golden Hues</h3>
+            <p class="text-gray-300 mb-6 leading-relaxed">
+              Where elegance meets everyday style. Discover our exclusive collection of handpicked jewelry and clothing designed for the modern woman.
+            </p>
+            <div class="flex space-x-4">
+              <a href="https://instagram.com/goldenhues" target="_blank" class="w-10 h-10 bg-golden-600 rounded-full flex items-center justify-center hover:bg-golden-700 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987s11.987-5.367 11.987-11.987C24.004 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.864 3.708 13.713 3.708 12.416s.49-2.448 1.418-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.275c-.875.807-2.026 1.297-3.323 1.297zm7.83-9.608c-.807 0-1.418-.611-1.418-1.418s.611-1.418 1.418-1.418 1.418.611 1.418 1.418-.611 1.418-1.418 1.418zM12.017 7.729c-2.585 0-4.687 2.102-4.687 4.687s2.102 4.687 4.687 4.687 4.687-2.102 4.687-4.687-2.102-4.687-4.687-4.687z"/>
+                </svg>
+              </a>
+              <a href="https://facebook.com/goldenhues" target="_blank" class="w-10 h-10 bg-golden-600 rounded-full flex items-center justify-center hover:bg-golden-700 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+              <button onclick="sendWhatsAppEnquiry()" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.700"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li><a href="index.html" class="text-gray-300 hover:text-golden-300 transition-colors">Home</a></li>
+              <li><a href="products.html" class="text-gray-300 hover:text-golden-300 transition-colors">Collection</a></li>
+              <li><button onclick="sendWhatsAppEnquiry()" class="text-gray-300 hover:text-golden-300 transition-colors text-left">Jewelry</button></li>
+              <li><button onclick="sendWhatsAppEnquiry()" class="text-gray-300 hover:text-golden-300 transition-colors text-left">Clothing</button></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-lg mb-4">Contact Info</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <span>hello@goldenhues.com</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+                <span>+91 97781 46251</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <svg class="w-4 h-4 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>123 Elegance Avenue<br>Fashion District, Mumbai 400001</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+          <p>&copy; 2025 Golden Hues. All rights reserved. Crafted with elegance and care.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="product.js"></script>
+  </body>
+</html>
